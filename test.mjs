@@ -12,6 +12,7 @@ try{
  await page.goto(url+'/#token='+config.gateway.auth.token)
  await page.waitForSelector('openclaw-app',{state:'attached'})
  await page.getByText('Connected',{exact:true}).first().waitFor({timeout:30000})
- await page.getByText('OpenRouter Free',{exact:true}).first().waitFor()
- console.log(await page.title(),(await page.locator('body').innerText()).slice(0,200))
+ const expected=config.models.providers.freecloud.apiKey?'OpenRouter Free':'Set up a model'
+ await page.getByText(expected,{exact:true}).first().waitFor()
+ console.log(await page.title(),'Connected',expected)
 }finally{await browser.close()}
