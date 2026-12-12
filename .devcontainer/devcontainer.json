@@ -1,9 +1,27 @@
 {
- "name":"OpenClaw Free",
- "build":{"dockerfile":"Dockerfile"},
- "remoteUser":"node",
- "forwardPorts":[18789],
- "portsAttributes":{"18789":{"label":"OpenClaw","onAutoForward":"notify","protocol":"http"}},
- "otherPortsAttributes":{"onAutoForward":"ignore"},
- "postStartCommand":"umask 077 && mkdir -p .state && (nohup bash start.sh >.state/start.log 2>&1 </dev/null &)"
+  "name": "OpenClaw Free",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "node",
+  "forwardPorts": [
+    18789,
+    18790
+  ],
+  "portsAttributes": {
+    "18789": {
+      "label": "OpenClaw",
+      "onAutoForward": "notify",
+      "protocol": "http"
+    },
+    "18790": {
+      "label": "Войти в OpenRouter",
+      "onAutoForward": "openBrowserOnce",
+      "protocol": "http"
+    }
+  },
+  "otherPortsAttributes": {
+    "onAutoForward": "ignore"
+  },
+  "postStartCommand": "umask 077 && mkdir -p .state && (nohup bash start.sh >.state/start.log 2>&1 </dev/null &)"
 }

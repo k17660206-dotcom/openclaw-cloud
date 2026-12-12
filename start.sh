@@ -15,6 +15,13 @@ fi
 if [[ -z "${CHROME_BIN:-}" ]]; then
  retry node_modules/.bin/playwright install chromium
 fi
+if [[ -n "${CODESPACE_NAME:-}" && -z "${OPENROUTER_API_KEY:-}" ]]; then
+ if [[ ! -s .state/openrouter-key ]]; then
+  node authorize.mjs
+ fi
+ export OPENROUTER_API_KEY
+ OPENROUTER_API_KEY=$(<.state/openrouter-key)
+fi
 node config.mjs
 if [[ -z "${OPENROUTER_API_KEY:-}" ]]; then echo "Missing Codespaces secret OPENROUTER_API_KEY"; fi
 oc=node_modules/.bin/openclaw

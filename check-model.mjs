@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
-const key=process.env.OPENROUTER_API_KEY
+import fs from 'node:fs'
+const key=process.env.OPENROUTER_API_KEY || (fs.existsSync('.state/openrouter-key') && fs.readFileSync('.state/openrouter-key','utf8'))
 assert(key,'Missing OPENROUTER_API_KEY')
 const base='https://openrouter.ai/api/v1/'
 const {data}=await (await fetch(base+'models')).json()
