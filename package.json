@@ -1,0 +1,1 @@
+{"name":"openclaw-cloud","private":true,"scripts":{"test":"node test.mjs","start":"bash start.sh"},"dependencies":{"openclaw":"2026.12.10","playwright":"1.66.0","@openclaw/whatsapp":"2026.12.10"}}
